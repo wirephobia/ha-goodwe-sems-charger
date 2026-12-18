@@ -102,6 +102,12 @@ class SemsClient:
         data = payload.get("data") if isinstance(payload, dict) else None
         if code not in OK_CODES or not isinstance(data, dict):
             msg = (payload or {}).get("errorMsg") or (payload or {}).get("description") or code
+            _LOGGER.warning(
+                "SEMS+ refused the login: code=%s translationCode=%s message=%s",
+                code,
+                (payload or {}).get("translationCode"),
+                msg,
+            )
             raise SemsAuthError(f"Login refused ({code}): {msg}")
         if data.get("mfaRequired"):
             raise SemsMfaRequired("This SEMS+ account needs two-step sign-in")
