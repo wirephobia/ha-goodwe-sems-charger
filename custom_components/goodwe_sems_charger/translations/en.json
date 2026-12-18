@@ -1,0 +1,63 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "SEMS+ login",
+        "description": "Use the same email and password as the SEMS+ app.",
+        "data": {
+          "username": "Email or account",
+          "password": "Password"
+        }
+      },
+      "pick": {
+        "title": "Choose the charger",
+        "data": {
+          "sn": "Charger"
+        }
+      },
+      "reauth_confirm": {
+        "title": "SEMS+ login",
+        "description": "SEMS+ refused the saved password. Enter it again.",
+        "data": {
+          "password": "Password"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "SEMS+ refused the login.",
+      "mfa_required": "This account uses two-step sign-in, which isn't supported yet.",
+      "cannot_connect": "Couldn't reach SEMS+.",
+      "no_chargers": "No EV charger found on this account."
+    },
+    "abort": {
+      "already_configured": "This charger is already set up.",
+      "reauth_successful": "Login updated."
+    }
+  },
+  "entity": {
+    "button": {
+      "start_charging": {
+        "name": "Start charging"
+      },
+      "stop_charging": {
+        "name": "Stop charging"
+      }
+    },
+    "sensor": {
+      "charging_power": {
+        "name": "Charging power"
+      },
+      "session_energy": {
+        "name": "Session energy"
+      },
+      "session_duration": {
+        "name": "Session duration"
+      }
+    },
+    "binary_sensor": {
+      "charging": {
+        "name": "Charging"
+      }
+    }
+  }
+}
