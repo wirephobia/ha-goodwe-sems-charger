@@ -32,6 +32,11 @@ CLIENT = "semsPlusWeb"
 LANGUAGE = "en"
 OK_CODES = {"00000", "0", 0}
 TIMEOUT = aiohttp.ClientTimeout(total=30)
+# SEMS+ answers "parameter error" to requests without a browser User-Agent.
+USER_AGENT = (
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+    "(KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+)
 
 
 class SemsError(Exception):
@@ -92,6 +97,7 @@ class SemsClient:
             "token": _compact(blank),
             "X-Signature": _signature("", ""),
             "currentLang": LANGUAGE,
+            "User-Agent": USER_AGENT,
         }
         try:
             async with self._session.post(LOGIN_URL, json=body, headers=headers, timeout=TIMEOUT) as resp:
@@ -130,6 +136,7 @@ class SemsClient:
                 "token": _compact({**login, "language": LANGUAGE}),
                 "X-Signature": _signature(str(login.get("uid", "")), str(login.get("token", ""))),
                 "currentLang": LANGUAGE,
+            "User-Agent": USER_AGENT,
             }
             url = str(login["api"]).rstrip("/") + path
             try:
